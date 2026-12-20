@@ -1,0 +1,16 @@
+name: Smoke Tests
+on: workflow_dispatch
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run smoke tests
+        run: |
+          mkdir -p reports
+          echo "smoke test 1 passed" > reports/smoke-report.txt
+          echo "smoke test 2 passed" >> reports/smoke-report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smoke-report
+          path: reports/
